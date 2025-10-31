@@ -4,36 +4,45 @@ public class DailyPower {
 
     // a) print power prices during a day
     public static void printPowerPrices(double[] prices) {
-
+        for (double price: prices) {
+            System.out.printf( "%.2f NOK ", price); // verdi/variabel som skal skrives ut
+        }
+        System.out.println();
         // TODO
 
     }
 
     // b) print power usage during a day
     public static void printPowerUsage(double[] usage) {
-
+        for (double u : usage) {
+            System.out.printf( "%2f kWh", u);
+        }
+        System.out.println();
         // TODO
 
     }
 
     // c) compute power usage for a single day
     public static double computePowerUsage(double[] usage) {
-
         double sum = 0;
+        for (double u : usage) {
+            sum += u;
+        }
+        return sum;
 
         // TODO
-
-        return sum;
     }
 
     // d) compute spot price for a single day
     public static double computeSpotPrice(double[] usage, double[] prices) {
 
-        double price = 0;
-
+        double spotPrice = 0;
+        for (int i = 0; i < usage.length; i++) {
+            spotPrice += usage [i] * prices [i];
+        }
         // TODO
 
-        return price;
+        return spotPrice;
     }
 
     // e) compute power support for a given usage and price
@@ -43,16 +52,22 @@ public class DailyPower {
     private static double getSupport(double usage, double price) {
 
         double support = 0;
+        if (price > THRESHOLD) {
+            return usage * (price - THRESHOLD) * PERCENTAGE;
+        } else {
+            return 0;
+        }
 
         // TODO
-
-        return support;
     }
 
     // f) compute power support for a single day
     public static double computePowerSupport(double[] usage, double[] prices) {
 
         double support = 0;
+        for (int i = 0; i < usage.length; i++) {
+            support += getSupport (usage [i], prices [i]);
+        }
 
         // TODO
 
@@ -65,6 +80,9 @@ public class DailyPower {
     public static double computeNorgesPrice(double[] usage) {
 
         double price = 0;
+        for (double u : usage) {
+            price += u * NORGESPRIS_KWH;
+        }
 
         // TODO
 
@@ -75,6 +93,11 @@ public class DailyPower {
     public static double findPeakUsage(double[] usage) {
 
         double temp_max = 0;
+        for (double u : usage) {
+            if (u > temp_max){
+                temp_max = u;
+            }
+        }
 
         // TODO
 
@@ -83,10 +106,14 @@ public class DailyPower {
 
     public static double findAvgPower(double[] usage) {
 
-        double average = 0;
+        double total = 0;
+        for (double u : usage) {
+            total += u;
+        }
+        double average = total;
+        return average / usage.length;
 
         // TODO
 
-        return average;
     }
 }
